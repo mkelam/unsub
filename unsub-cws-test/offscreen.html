@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Unsub Offscreen Document</title>
+</head>
+<body>
+  <script>
+    // Minimal offscreen document for testing offscreen permission
+    console.log('[Unsub Test] Offscreen document loaded');
+
+    // Test DOM parsing capability
+    const testDiv = document.createElement('div');
+    testDiv.innerHTML = '<p>Test DOM parsing in offscreen context</p>';
+    document.body.appendChild(testDiv);
+
+    console.log('[Unsub Test] Offscreen DOM manipulation:', testDiv.querySelector('p') !== null ? 'PASS' : 'FAIL');
+  </script>
+</body>
+</html>

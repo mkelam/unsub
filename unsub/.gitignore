@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.output/
+.wxt/
+*.zip
+*.crx
+*.pem
+.env
+.env.local
+coverage/

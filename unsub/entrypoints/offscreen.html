@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unsub Offscreen</title>
+</head>
+<body>
+  <!-- Offscreen document for background DOM parsing tasks.
+       Created via chrome.offscreen.createDocument() from service worker. -->
+  <script type="module">
+    console.warn('[Unsub] Offscreen document loaded');
+
+    // Listen for tasks from service worker
+    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+      if (message.type === 'OFFSCREEN_TASK') {
+        console.warn('[Unsub] Offscreen task received');
+        // TODO: Handle background DOM parsing tasks
+        sendResponse({ status: 'completed' });
+      }
+      return false;
+    });
+  </script>
+</body>
+</html>
